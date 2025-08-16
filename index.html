@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roulette</title>
+    <style>
+        div, table, th, td {
+            box-sizing: border-box;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+        }
+        table {
+            height: 90%;
+            width: 50%
+        }
+        td {
+            height: 10%;
+            border: 1px solid black;
+            /* padding: 0; */
+        }
+        label {
+            user-select: none;
+        }
+        .num-div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            background-color: pink
+        }
+        .num-input {
+            width: 60%;
+        }
+        #board {
+            width: 702px;
+            height: 820.8px;
+            margin: 0;
+            border: 0;
+            left: 30%;
+            top: 10%;
+            transform: translate(-30%, -10%);
+            position: absolute;
+            border: 1px solid black;
+        }
+        #nums {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        #low, #high, #pair, #impair, #purple, #pink {
+            position: absolute;
+            width: 25%;
+            height: 33%;
+            text-align: center;
+            font-size: 1.5em;
+            border: 3px solid black;
+        }
+        #low {
+            top: 0;
+            left: 0;
+            background-color: aqua;
+        }
+        #high {
+            top: 0;
+            right: 0;
+            background-color: lightcoral;
+        }
+        #pair {
+            top: 33%;
+            left: 0;
+            background-color: lightgreen;
+        }
+        #impair {
+            top: 33%;
+            right: 0;
+            background-color: lightgoldenrodyellow;
+        }
+        #purple {
+            height: 34%;
+            bottom: 0;
+            left: 0;
+            background-color: purple;
+        }
+        #pink {
+            height: 34%;
+            bottom: 0;
+            right: 0;
+            background-color: pink;
+        }
+        #num2-div, #num4-div, #num6-div, #num8-div, #num10-div, #num11-div, #num13-div, #num15-div, #num17-div, #num20-div, #num22-div, #num24-div, #num26-div, #num28-div, #num29-div, #num31-div, #num33-div, #num35-div {
+            background-color: purple;
+        }
+        .lines {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            border: 3px solid black;
+            flex: 1;
+        }
+        #lines {
+            display: flex;
+            position: absolute;
+            width: 50%;
+            aspect-ratio: 363 / 85;
+            bottom: 0;
+            left: 25%;
+            flex-direction: row;
+            gap: 2px;
+        }
+        #first {
+            position: relative;
+            left: 0.5px;
+        }
+        .line-input {
+            width: 60%;
+        }
+        .double-input {
+            width: 60%;
+            font-size: 2em;
+        }
+        .doubles {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        #token {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            width: 15vw;
+            height: 15vh;
+            top: 0;
+            left: -15vw;
+            gap: 1vw;
+            user-select: none;
+        }
+        #seed-money {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            width: 12vw;
+            height: 10vh;
+            top: 15vh;
+            left: -13vw;
+            border: 3px solid black;
+            border-radius: 5px;
+            background-color: limegreen;
+            user-select: none;
+        }
+        #end-bets{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            width: 12vw;
+            height: 10vh;
+            top: 27vh;
+            left: -13vw;
+            border: 3px solid black;
+            border-radius: 5px;
+            background-color: lightblue;
+            user-select: none;
+        }
+        #roulette {
+            position: absolute;
+            width: 30vw;
+            aspect-ratio: 1 / 1;
+            right: 3%;
+            top: 35%;
+            transform: translateY(-35%);
+        }
+        #arrow {
+            position: absolute;
+            width: 20%;
+            aspect-ratio: 1 / 1;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        #roulette-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            width: 50%;
+            height: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background-color: tomato;
+            color: white;
+            cursor: pointer;
+            border-radius: 50%;
+            text-align: center;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <div id="roulette">
+            <div id="roulette-img">
+                <img src="roulette.png" alt="Roulette Image" style="width: 100%; height:auto">
+            </div>
+            <div id="arrow">
+                <img src="ping.png" alt="arrow-image" style="width: 100%; height: auto;">
+            </div>
+            <div id="roulette-button" onclick="spin();
+                                                rouletteButton.style.opacity = '0.5';
+                                                rouletteButton.style.pointerEvents = 'none';"><h1>spin</h1></div>
+        </div>
+        <div id="board">
+                <div id="token">
+                    <img src="token.png" alt="Token Image" style="width: 50px; height: 50px;">
+                    <h3>Tokens: 0</h3>
+                </div>
+                <div id="seed-money" onclick="tokens = 50;
+                                    tokenDisplay.textContent = 'Tokens: ' + `${tokens}`;
+                                    seedMoney.style.opacity = '0.5';
+                                    seedMoney.style.pointerEvents = 'none';">
+                    <h3>초기자금 얻기</h3>
+                </div>
+                <div id="end-bets" onclick="getBetValue();">
+                    <h3>배팅 종료</h3>
+                </div>
+                <div id="low" class="doubles">
+                    <label for="low-input">Low<br />Nums</label>
+                    <input type="text" id="low-input" class="double-input">
+                </div>
+                <div id="high" class="doubles">
+                    <label for="high-input">High<br />Nums</label>
+                    <input type="text" id="high-input" class="double-input">
+                </div>
+                <div id="pair" class="doubles">
+                    <label for="pair-input">Pair<br />Nums</label>
+                    <input type="text" id="pair-input" class="double-input">
+                </div>
+                <div id="impair" class="doubles">
+                    <label for="impair-input">Impair<br />Nums</label>
+                    <input type="text" id="impair-input" class="double-input">
+                </div>
+                <div id="purple" class="doubles">
+                    <label for="purple-input">Purple<br />Nums</label>
+                    <input type="text" id="purple-input" class="double-input">
+                </div>
+                <div id="pink" class="doubles">
+                    <label for="pink-input">Pink<br />Nums</label>
+                    <input type="text" id="pink-input" class="double-input">
+                </div>
+                <div id="lines">
+                    <div id="first" class="lines">
+                        <label for="first-input">1st<br /> line</label>
+                        <input type="text" id="first-input" class="line-input">
+                    </div>
+                    <div id="second" class="lines">
+                        <label for="second-input">2nd<br /> line</label>
+                        <input type="text" id="second-input" class="line-input">
+                    </div>
+                    <div id="third" class="lines">
+                        <label for="third-input">3rd<br /> line</label>
+                        <input type="text" id="third-input" class="line-input">
+                    </div>
+                    <div id="fourth" class="lines">
+                        <label for="fourth-input">4th<br /> line</label>
+                        <input type="text" id="fourth-input" class="line-input">
+                    </div>
+                </div>
+                <table id="nums">
+                    <tbody>
+                        <tr>
+                        <td id="num1">
+                            <div id="num1-div" class="num-div">
+                                <label for="num1-input">1</label>
+                                <input type="text" id="num1-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num2">
+                            <div id="num2-div" class="num-div">
+                                <label for="num2-input">2</label>
+                                <input type="text" id="num2-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num3">
+                            <div id="num3-div" class="num-div">
+                                <label for="num3-input">3</label>
+                                <input type="text" id="num3-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num4">
+                            <div id="num4-div" class="num-div">
+                                <label for="num4-input">4</label>
+                                <input type="text" id="num4-input" class="num-input">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="num5">
+                            <div id="num5-div" class="num-div">
+                                <label for="num5-input">5</label>
+                                <input type="text" id="num5-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num6">
+                            <div id="num6-div" class="num-div">
+                                <label for="num6-input">6</label>
+                                <input type="text" id="num6-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num7">
+                            <div id="num7-div" class="num-div">
+                                <label for="num7-input">7</label>
+                                <input type="text" id="num7-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num8">
+                            <div id="num8-div" class="num-div">
+                                <label for="num8-input">8</label>
+                                <input type="text" id="num8-input" class="num-input">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="num9">
+                            <div id="num9-div" class="num-div">
+                                <label for="num9-input">9</label>
+                                <input type="text" id="num9-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num10">
+                            <div id="num10-div" class="num-div">
+                                <label for="num10-input">10</label>
+                                <input type="text" id="num10-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num11">
+                            <div id="num11-div" class="num-div">
+                                <label for="num11-input">11</label>
+                                <input type="text" id="num11-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num12">
+                            <div id="num12-div" class="num-div">
+                                <label for="num12-input">12</label>
+                                <input type="text" id="num12-input" class="num-input">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="num13">
+                            <div id="num13-div" class="num-div">
+                                <label for="num13-input">13</label>
+                                <input type="text" id="num13-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num14">
+                            <div id="num14-div" class="num-div">
+                                <label for="num14-input">14</label>
+                                <input type="text" id="num14-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num15">
+                            <div id="num15-div" class="num-div">
+                                <label for="num15-input">15</label>
+                                <input type="text" id="num15-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num16">
+                            <div id="num16-div" class="num-div">
+                                <label for="num16-input">16</label>
+                                <input type="text" id="num16-input" class="num-input">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="num17">
+                            <div id="num17-div" class="num-div">
+                                <label for="num17-input">17</label>
+                                <input type="text" id="num17-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num18">
+                            <div id="num18-div" class="num-div">
+                                <label for="num18-input">18</label>
+                                <input type="text" id="num18-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num19">
+                            <div id="num19-div" class="num-div">
+                                <label for="num19-input">19</label>
+                                <input type="text" id="num19-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num20">
+                            <div id="num20-div" class="num-div">
+                                <label for="num20-input">20</label>
+                                <input type="text" id="num20-input" class="num-input">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="num21">
+                            <div id="num21-div" class="num-div">
+                                <label for="num21-input">21</label>
+                                <input type="text" id="num21-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num22">
+                            <div id="num22-div" class="num-div">
+                                <label for="num22-input">22</label>
+                                <input type="text" id="num22-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num23">
+                            <div id="num23-div" class="num-div">
+                                <label for="num23-input">23</label>
+                                <input type="text" id="num23-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num24">
+                            <div id="num24-div" class="num-div">
+                                <label for="num24-input">24</label>
+                                <input type="text" id="num24-input" class="num-input">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="num25">
+                            <div id="num25-div" class="num-div">
+                                <label for="num25-input">25</label>
+                                <input type="text" id="num25-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num26">
+                            <div id="num26-div" class="num-div">
+                                <label for="num26-input">26</label>
+                                <input type="text" id="num26-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num27">
+                            <div id="num27-div" class="num-div">
+                                <label for="num27-input">27</label>
+                                <input type="text" id="num27-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num28">
+                            <div id="num28-div" class="num-div">
+                                <label for="num28-input">28</label>
+                                <input type="text" id="num28-input" class="num-input">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="num29">
+                            <div id="num29-div" class="num-div">
+                                <label for="num29-input">29</label>
+                                <input type="text" id="num29-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num30">
+                            <div id="num30-div" class="num-div">
+                                <label for="num30-input">30</label>
+                                <input type="text" id="num30-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num31">
+                            <div id="num31-div" class="num-div">
+                                <label for="num31-input">31</label>
+                                <input type="text" id="num31-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num32">
+                            <div id="num32-div" class="num-div">
+                                <label for="num32-input">32</label>
+                                <input type="text" id="num32-input" class="num-input">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td id="num33">
+                            <div id="num33-div" class="num-div">
+                                <label for="num33-input">33</label>
+                                <input type="text" id="num33-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num34">
+                            <div id="num34-div" class="num-div">
+                                <label for="num34-input">34</label>
+                                <input type="text" id="num34-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num35">
+                            <div id="num35-div" class="num-div">
+                                <label for="num35-input">35</label>
+                                <input type="text" id="num35-input" class="num-input">
+                            </div>
+                        </td>
+                        <td id="num36">
+                            <div id="num36-div" class="num-div">
+                                <label for="num36-input">36</label>
+                                <input type="text" id="num36-input" class="num-input">
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </form>
+    <script>
+        const tokenDisplay = document.querySelector("#token h3");
+        const seedMoney = document.getElementById("seed-money");
+        const endBets = document.getElementById("end-bets");
+        const rouletteButton = document.getElementById("roulette-button");
+        let tokens = 0;
+        currentDegree = 0;
+        let bets = {};
+        let chosenNum = 0;
+        let matchedNames = [];
+        let filtered = {};
+        let matched = {};
+        let result = {};
+        let total = 0;
+        function spin() {
+            const randomDegree = Math.floor(Math.random() * 360) + 720;
+            const roulette = document.getElementById("roulette-img");
+            roulette.style.transition = "transform 5s ease-out";
+            roulette.style.transform = `rotate(${-currentDegree + -randomDegree}deg)`;
+            currentDegree += randomDegree;
+            new Promise((resolve) => {
+                setTimeout(() => {
+                    chosenNum = Math.floor((currentDegree % 360) / 10);
+                    console.log(`Chosen number: ${chosenNum}`);
+                    resolve(chosenNum);
+                }, 5000); // 룰렛 애니메이션 시간과 맞춤
+            }).then((num) => {
+                switch (num) {
+                    case 0: alert(1);
+                    break;
+                    case 1: alert(2);
+                    break;
+                    case 2: alert(3);
+                    break;
+                    case 3: alert(4);
+                    break;
+                    case 4: alert(5);
+                    break;
+                    case 5: alert(6);
+                    break;
+                    case 6: alert(7);
+                    break;
+                    case 7: alert(8);
+                    break;
+                    case 8: alert(9);
+                    break;
+                    case 9: alert(10);
+                    break;
+                    case 10: alert(11);
+                    break;
+                    case 11: alert(12);
+                    break;
+                    case 12: alert(13);
+                    break;
+                    case 13: alert(14);
+                    break;
+                    case 14: alert(15);
+                    break;
+                    case 15: alert(16);
+                    break;
+                    case 16: alert(17);
+                    break;
+                    case 17: alert(18);
+                    break;
+                    case 18: alert(19);
+                    break;
+                    case 19: alert(20);
+                    break;
+                    case 20: alert(21);
+                    break;
+                    case 21: alert(22);
+                    break;
+                    case 22: alert(23);
+                    break;
+                    case 23: alert(24);
+                    break;
+                    case 24: alert(25);
+                    break;
+                    case 25: alert(26);
+                    break;
+                    case 26: alert(27);
+                    break;
+                    case 27: alert(28);
+                    break;
+                    case 28: alert(29);
+                    break;
+                    case 29: alert(30);
+                    break;
+                    case 30: alert(31);
+                    break;
+                    case 31: alert(32);
+                    break;
+                    case 32: alert(33);
+                    break;
+                    case 33: alert(34);
+                    break;
+                    case 34: alert(35);
+                    break;
+                    case 35: alert(36);
+                    break;
+                }
+                getMatchedNames();
+                getMatched();
+                getResult();
+                addResultToTokens();
+                bets = {};
+                filtered = {};
+                matchedNames = [];
+                matched = {};
+                result = {};
+                total = 0;
+                endBets.style.opacity = '1';
+                endBets.style.pointerEvents = 'auto';    
+            });
+        }
+        function getBetValue () {
+            bets =  {
+                low: document.getElementById("low-input").value,
+                high: document.getElementById("high-input").value,
+                pair: document.getElementById("pair-input").value,
+                impair: document.getElementById("impair-input").value,
+                purple: document.getElementById("purple-input").value,
+                pink: document.getElementById("pink-input").value,
+                first: document.getElementById("first-input").value,
+                second: document.getElementById("second-input").value,
+                third: document.getElementById("third-input").value,
+                fourth: document.getElementById("fourth-input").value,
+                num1: document.getElementById("num1-input").value,
+                num2: document.getElementById("num2-input").value,
+                num3: document.getElementById("num3-input").value,
+                num4: document.getElementById("num4-input").value,
+                num5: document.getElementById("num5-input").value,
+                num6: document.getElementById("num6-input").value,
+                num7: document.getElementById("num7-input").value,
+                num8: document.getElementById("num8-input").value,
+                num9: document.getElementById("num9-input").value,
+                num10: document.getElementById("num10-input").value,
+                num11: document.getElementById("num11-input").value,
+                num12: document.getElementById("num12-input").value,
+                num13: document.getElementById("num13-input").value,
+                num14: document.getElementById("num14-input").value,
+                num15: document.getElementById("num15-input").value,
+                num16: document.getElementById("num16-input").value,
+                num17: document.getElementById("num17-input").value,
+                num18: document.getElementById("num18-input").value,
+                num19: document.getElementById("num19-input").value,
+                num20: document.getElementById("num20-input").value,
+                num21: document.getElementById("num21-input").value,
+                num22: document.getElementById("num22-input").value,
+                num23: document.getElementById("num23-input").value,
+                num24: document.getElementById("num24-input").value,
+                num25: document.getElementById("num25-input").value,
+                num26: document.getElementById("num26-input").value,
+                num27: document.getElementById("num27-input").value,
+                num28: document.getElementById("num28-input").value,
+                num29: document.getElementById("num29-input").value,
+                num30: document.getElementById("num30-input").value,
+                num31: document.getElementById("num31-input").value,
+                num32: document.getElementById("num32-input").value,
+                num33: document.getElementById("num33-input").value,
+                num34: document.getElementById("num34-input").value,
+                num35: document.getElementById("num35-input").value,
+                num36: document.getElementById("num36-input").value,
+            }
+            filtered = Object.fromEntries(
+                Object.entries(bets).filter(([_, value]) =>
+                    value.trim() !== "" && !isNaN(Number(value))
+                )
+            );
+            console.log(filtered);
+
+            total = Object.values(filtered)
+            .map(Number)
+            .reduce((sum, num) => sum + num, 0);
+            console.log(`총 배팅 금액: ${total}`);
+            if (total > tokens) {
+                alert("배팅 금액이 부족합니다.");
+                bets = {};
+                filtered = {};
+                return false;
+            } else if (total <= 0) {
+                alert("배팅 금액을 입력해주세요.");
+                bets = {};
+                filtered = {};
+                return false;
+            } else {
+                rouletteButton.style.opacity = '1';
+                rouletteButton.style.pointerEvents = 'auto';
+                endBets.style.opacity = '0.5';
+                endBets.style.pointerEvents = 'none';
+            }
+        }
+        function getMatchedNames() {
+            const numStr = String(chosenNum + 1); // chosenNum이 0~35이므로 1~36로 변환
+            matchedNames = setting
+                .filter(obj => obj[numStr])
+                .map(obj => obj.name);
+                console.log(matchedNames);
+            }
+        function getMatched() { 
+                matched = Object.fromEntries(
+                Object.entries(filtered).filter(([key]) => matchedNames.includes(key))
+            );
+            console.log(matched);
+        }
+        function getResult() {
+        result = {};
+        Object.entries(matched).forEach(([key, value]) => {
+            const found = setting.find(obj => obj.name === key);
+            if (found) {
+                result[key] = Number(value) * Number(found.multifly);
+            }
+        });
+        console.log(result);
+    }
+        function addResultToTokens() {
+            const sum = Object.values(result).reduce((acc, val) => acc + Number(val), 0);
+            tokens = tokens + sum - total;
+            tokenDisplay.textContent = 'Tokens: ' + `${tokens}`;
+            console.log(`획득 토큰: ${sum}, 총 토큰: ${tokens}, 잃은 토큰: ${total}`);
+        }
+        const setting = [
+            {
+                name: "low",
+                multifly: 2,
+                "1": true,
+                "2": true,
+                "3": true,
+                "4": true,
+                "5": true,
+                "6": true,
+                "7": true,
+                "8": true,
+                "9": true,
+                "10": true,
+                "11": true,
+                "12": true,
+                "13": true,
+                "14": true,
+                "15": true,
+                "16": true,
+                "17": true,
+                "18": true,
+            },
+            {
+                name: "high",
+                multifly: 2,
+                "19": true,
+                "20": true,
+                "21": true,
+                "22": true,
+                "23": true,
+                "24": true,
+                "25": true,
+                "26": true,
+                "27": true,
+                "28": true,
+                "29": true,
+                "30": true,
+                "31": true,
+                "32": true,
+                "33": true,
+                "34": true,
+                "35": true,
+                "36": true,
+            },
+            {
+                name: "pair",
+                multifly: 2,
+                "2": true,
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true,
+                "12": true,
+                "14": true,
+                "16": true,
+                "18": true,
+                "20": true,
+                "22": true,
+                "24": true,
+                "26": true,
+                "28": true,
+                "30": true,
+                "32": true,
+                "34": true,
+                "36": true,
+            },
+            {
+                name: "impair",
+                multifly: 2,
+                "1": true,
+                "3": true,
+                "5": true,
+                "7": true,
+                "9": true,
+                "11": true,
+                "13": true,
+                "15": true,
+                "17": true,
+                "19": true,
+                "21": true,
+                "23": true,
+                "25": true,
+                "27": true,
+                "29": true,
+                "31": true,
+                "33": true,
+                "35": true,
+            },
+            {
+                name: "purple",
+                multifly: 2,
+                "2": true,
+                "4": true,
+                "6": true,
+                "8": true,
+                "10": true,
+                "11": true,
+                "13": true,
+                "15": true,
+                "17": true,
+                "20": true,
+                "22": true,
+                "24": true,
+                "26": true,
+                "28": true,
+                "29": true,
+                "31": true,
+                "33": true,
+                "35": true,
+            },
+            {
+                name: "pink",
+                multifly: 2,
+                "1": true,
+                "3": true,
+                "5": true,
+                "7": true,
+                "9": true,
+                "12": true,
+                "14": true,
+                "16": true,
+                "18": true,
+                "19": true,
+                "21": true,
+                "23": true,
+                "25": true,
+                "27": true,
+                "30": true,
+                "32": true,
+                "34": true,
+                "36": true,
+            },
+            {
+                name: "first",
+                multifly: 3,
+                "1": true,
+                "5": true,
+                "9": true,
+                "13": true,
+                "17": true,
+                "21": true,
+                "25": true,
+                "29": true,
+                "33": true,
+            },
+            {
+                name: "second",
+                multifly: 3,
+                "2": true,
+                "6": true,
+                "10": true,
+                "14": true,
+                "18": true,
+                "22": true,
+                "26": true,
+                "30": true,
+                "34": true,
+            },
+            {
+                name: "third",
+                multifly: 3,
+                "3": true,
+                "7": true,
+                "11": true,
+                "15": true,
+                "19": true,
+                "23": true,
+                "27": true,
+                "31": true,
+                "35": true,
+            },
+            {
+                name: "fourth",
+                multifly: 3,
+                "4": true,
+                "8": true,
+                "12": true,
+                "16": true,
+                "20": true,
+                "24": true,
+                "28": true,
+                "32": true,
+                "36": true
+            },
+            {
+                name: "num1",
+                multifly: 16,
+                "1": true,
+            },
+            {
+                name: "num2",
+                multifly: 16,
+                "2": true,
+            },
+            {
+                name: "num3",
+                multifly: 16,
+                "3": true,
+            },
+            {
+                name: "num4",
+                multifly: 16,
+                "4": true,
+            },
+            {
+                name: "num5",
+                multifly: 16,
+                "5": true,
+            },
+            {
+                name: "num6",
+                multifly: 16,
+                "6": true,
+            },
+            {
+                name: "num7",
+                multifly: 16,
+                "7": true,
+            },
+            {
+                name: "num8",
+                multifly: 16,
+                "8": true,
+            },
+            {
+                name: "num9",
+                multifly: 16,
+                "9": true,
+            },
+            {
+                name: "num10",
+                multifly: 16,
+                "10": true,
+            },
+            {
+                name: "num11",
+                multifly: 16,
+                "11": true,
+            },
+            {
+                name: "num12",
+                multifly: 16,
+                "12": true,
+            },
+            {
+                name: "num13",
+                multifly: 16,
+                "13": true,
+            },
+            {
+                name: "num14",
+                multifly: 16,
+                "14": true,
+            },
+            {
+                name: "num15",
+                multifly: 16,
+                "15": true,
+            },
+            {
+                name: "num16",
+                multifly: 16,
+                "16": true,
+            },
+            {
+                name: "num17",
+                multifly: 16,
+                "17": true,
+            },
+            {
+                name: "num18",
+                multifly: 16,
+                "18": true,
+            },
+            {
+                name: "num19",
+                multifly: 16,
+                "19": true,
+            },
+            {
+                name: "num20",
+                multifly: 16,
+                "20": true,
+            },
+            {
+                name: "num21",
+                multifly: 16,
+                "21": true,
+            },
+            {
+                name: "num22",
+                multifly: 16,
+                "22": true,
+            },
+            {
+                name: "num23",
+                multifly: 16,
+                "23": true,
+            },
+            {
+                name: "num24",
+                multifly: 16,
+                "24": true,
+            },
+            {
+                name: "num25",
+                multifly: 16,
+                "25": true,
+            },
+            {
+                name: "num26",
+                multifly: 16,
+                "26": true,
+            },
+            {
+                name: "num27",
+                multifly: 16,
+                "27": true,
+            },
+            {
+                name: "num28",
+                multifly: 16,
+                "28": true,
+            },
+            {
+                name: "num29",
+                multifly: 16,
+                "29": true,
+            },
+            {
+                name: "num30",
+                multifly: 16,
+                "30": true,
+            },
+            {
+                name: "num31",
+                multifly: 16,
+                "31": true,
+            },
+            {
+                name: "num32",
+                multifly: 16,
+                "32": true,
+            },
+            {
+                name: "num33",
+                multifly: 16,
+                "33": true,
+            },
+            {
+                name: "num34",
+                multifly: 16,
+                "34": true,
+            },
+            {
+                name: "num35",
+                multifly: 16,
+                "35": true,
+            },
+            {
+                name: "num36",
+                multifly: 16,
+                "36": true,
+            }
+        ];
+    </script>
+</body>
+</html>
